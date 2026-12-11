@@ -17,7 +17,8 @@
 
   function getArticleKey(pathname = window.location.pathname) {
     const leaf = pathname.split("/").pop();
-    return leaf || "article";
+    // Keep progress written before Pages redirected .html URLs.
+    return /^article(-\d+)?$/.test(leaf) ? leaf + ".html" : leaf || "article";
   }
 
   function normalizeChapter(chapter, total) {
@@ -66,7 +67,11 @@
     getArticleKey,
     load({ articleKey, total } = {}) {
       const key = getArticleKey(articleKey);
-      const entry = readState()[key];
+      const state = readState();
+      const clean = state[key.replace(/\.html$/, "")];
+      const legacy = state[key];
+      const entry = (clean?.updatedAt ?? 0) > (legacy?.updatedAt ?? 0)
+        ? clean : legacy ?? clean;
       if (!entry || typeof entry !== "object") return null;
 
       const chapter = normalizeChapter(entry.chapter, total);

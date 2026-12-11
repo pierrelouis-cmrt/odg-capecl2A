@@ -149,6 +149,11 @@
       isCrossOrigin = false;
     }
 
+    if (!isCrossOrigin) {
+      // Pages rejects speculative prefetch for uncached assets.
+      fetch(src, { priority: "low" }).catch(() => {});
+      return;
+    }
     const hint = document.createElement("link");
     hint.rel = "prefetch";
     hint.as = "script";
@@ -198,12 +203,6 @@
     const documentUrl = toDocumentUrl(url);
     if (prefetchedDocuments.has(documentUrl.href)) return;
     prefetchedDocuments.add(documentUrl.href);
-
-    const hint = document.createElement("link");
-    hint.rel = "prefetch";
-    hint.as = "document";
-    hint.href = documentUrl.href;
-    document.head.append(hint);
 
     try {
       const response = await fetch(documentUrl.href, {
@@ -275,7 +274,8 @@
 
     try {
       const state = JSON.parse(rawState);
-      if (state?.to !== window.location.pathname) return;
+      const canonical = path => path.replace(/index\.html$/, "").replace(/\.html$/, "");
+      if (!state?.to || canonical(state.to) !== canonical(window.location.pathname)) return;
       if (Date.now() - state.at > 4000) return;
       docEl.classList.add("is-entering");
     } catch {
