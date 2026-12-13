@@ -1,0 +1,2772 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ODG - Visualisation</title>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="ODG" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Geist+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/styles.f546797870.css" />
+    <link rel="stylesheet" href="../styles/visualisation.c939de0c67.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            ["\\(", "\\)"],
+            ["$", "$"],
+          ],
+          displayMath: [
+            ["\\[", "\\]"],
+            ["$$", "$$"],
+          ],
+        },
+        options: {
+          renderActions: {
+            addMenu: [],
+          },
+        },
+      };
+    </script>
+    <script
+      defer
+      id="MathJax-script"
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+    ></script>
+    <script src="../scripts/page-transitions.1fcf49af30.js"></script>
+  </head>
+  <body>
+    <div class="canvas visualisation-canvas">
+      <div class="page page-visualisation">
+        <header class="page-header">
+          <div class="header-blur" aria-hidden="true"></div>
+          <div class="menu">
+            <div class="menu-block menu-left">
+              <span class="label-upper">COMPTE-RENDU ODG</span>
+            </div>
+            <nav class="menu-block menu-center" aria-label="Sections">
+              <a class="label-upper menu-link" href="./diagram.html"
+                >DIAGRAMMES</a
+              >
+              <a class="label-upper menu-link" href="../index.html">ARTICLES</a>
+              <a class="label-upper menu-link is-active" href="#">
+                VISUALISATIONS
+              </a>
+            </nav>
+            <div class="menu-block menu-right">
+              <span class="copyright">
+                <span class="label-upper">CAPECL-GRP11-2026</span>
+              </span>
+            </div>
+            <button
+              class="hamburger"
+              aria-label="Ouvrir le menu"
+              aria-expanded="false"
+            >
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="drawer">
+          <div class="drawer-backdrop"></div>
+          <div class="drawer-panel">
+            <nav class="drawer-nav">
+              <a class="drawer-link" href="../index.html">ARTICLES</a>
+              <a class="drawer-link" href="./diagram.html">DIAGRAMMES</a>
+              <a class="drawer-link is-active" href="#">VISUALISATIONS</a>
+            </nav>
+            <p class="drawer-meta label-upper label-muted">CAPECL-GRP11-2026</p>
+          </div>
+        </div>
+
+        <main class="page-main visualisation-main">
+          <div class="visualisation-header">
+            <div class="visualisation-header-left">
+              <p class="visualisation-eyebrow label-muted">
+                simulation thermique
+              </p>
+              <h1 class="visualisation-title">Visualisations</h1>
+            </div>
+
+            <div
+              class="visualisation-tabs"
+              role="radiogroup"
+              aria-label="Mode de visualisation"
+            >
+              <label class="visualisation-tab">
+                <input
+                  class="visualisation-tab-radio"
+                  type="radio"
+                  name="view-mode"
+                  value="curve"
+                  checked
+                />
+                <span class="visualisation-tab-label">Courbe</span>
+              </label>
+              <label class="visualisation-tab">
+                <input
+                  class="visualisation-tab-radio"
+                  type="radio"
+                  name="view-mode"
+                  value="sphere"
+                />
+                <span class="visualisation-tab-label">Vue 3D</span>
+              </label>
+            </div>
+          </div>
+
+          <section
+            class="visualisation-panel"
+            data-view="curve"
+            aria-label="Simulation thermique"
+          >
+            <div class="viz-workbench">
+              <aside class="viz-rail" aria-label="Paramètres du modèle">
+                <div class="viz-rail-head">
+                  <h2 class="viz-rail-title">Paramètres</h2>
+                  <button class="viz-reset" data-reset-trigger type="button">
+                    Reset
+                  </button>
+                </div>
+
+                <details class="viz-group" open>
+                  <summary class="viz-group-head">
+                    <span class="viz-group-label">impact</span>
+                    <span class="viz-group-toggle" aria-hidden="true"></span>
+                  </summary>
+
+                  <div class="viz-group-body">
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Fréquence</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="frequency"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="1"
+                        max="30"
+                        step="0.5"
+                        value="17"
+                        data-field="frequency"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Masse de la main</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="handMass"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="0.15"
+                        max="0.45"
+                        step="0.01"
+                        value="0.27"
+                        data-field="handMass"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Vitesse d'impact</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="impactSpeed"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="6"
+                        max="14"
+                        step="0.1"
+                        value="10"
+                        data-field="impactSpeed"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label"
+                          >Restitution élastique</span
+                        >
+                        <span
+                          class="viz-field-value"
+                          data-value-for="elasticLoss"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="0"
+                        max="3"
+                        step="0.1"
+                        value="1"
+                        data-field="elasticLoss"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label"
+                          >Part déposée dans le poulet</span
+                        >
+                        <span
+                          class="viz-field-value"
+                          data-value-for="thermalShare"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="0.3"
+                        max="0.8"
+                        step="0.01"
+                        value="0.55"
+                        data-field="thermalShare"
+                      />
+                    </label>
+                  </div>
+                </details>
+
+                <details class="viz-group" open>
+                  <summary class="viz-group-head">
+                    <span class="viz-group-label">poulet</span>
+                    <span class="viz-group-toggle" aria-hidden="true"></span>
+                  </summary>
+
+                  <div class="viz-group-body">
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Masse du poulet</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="chickenMass"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="1"
+                        max="3.5"
+                        step="0.1"
+                        value="2"
+                        data-field="chickenMass"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Épaisseur de coque</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="thicknessCm"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="3"
+                        max="7"
+                        step="0.1"
+                        value="5"
+                        data-field="thicknessCm"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Température cible</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="targetTemp"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="60"
+                        max="80"
+                        step="1"
+                        value="70"
+                        data-field="targetTemp"
+                      />
+                    </label>
+                  </div>
+                </details>
+
+                <details class="viz-group" open>
+                  <summary class="viz-group-head">
+                    <span class="viz-group-label">environnement</span>
+                    <span class="viz-group-toggle" aria-hidden="true"></span>
+                  </summary>
+
+                  <div class="viz-group-body">
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label"
+                          >Température ambiante</span
+                        >
+                        <span
+                          class="viz-field-value"
+                          data-value-for="ambientTemp"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="10"
+                        max="30"
+                        step="1"
+                        value="20"
+                        data-field="ambientTemp"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Convection</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="convection"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="8"
+                        max="30"
+                        step="1"
+                        value="20"
+                        data-field="convection"
+                      />
+                    </label>
+                  </div>
+                </details>
+              </aside>
+
+              <section class="viz-stage" aria-label="Courbes de température">
+                <div class="viz-stage-head">
+                  <h2 class="viz-stage-title">T cœur / T surface</h2>
+                  <div class="viz-legend" aria-label="Légende du graphique">
+                    <span class="viz-legend-item">
+                      <span
+                        class="viz-legend-swatch viz-legend-swatch-core"
+                      ></span>
+                      <span>cœur</span>
+                    </span>
+                    <span class="viz-legend-item">
+                      <span
+                        class="viz-legend-swatch viz-legend-swatch-surface"
+                      ></span>
+                      <span>surface</span>
+                    </span>
+                    <span class="viz-legend-item">
+                      <span
+                        class="viz-legend-swatch viz-legend-swatch-target"
+                      ></span>
+                      <span>cible</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="viz-chart-shell">
+                  <div class="viz-chart-meta">
+                    <p class="viz-chart-note" id="viz-chart-note">
+                      Le cœur atteint 70&nbsp;°C après environ
+                      5&nbsp;h&nbsp;00&nbsp;min.
+                    </p>
+                  </div>
+
+                  <div class="viz-chart-frame">
+                    <svg
+                      class="viz-chart"
+                      id="viz-chart"
+                      viewBox="0 0 860 430"
+                      role="img"
+                      aria-labelledby="viz-chart-title viz-chart-desc"
+                    >
+                      <title id="viz-chart-title">
+                        Évolution de la température du cœur et de la surface
+                      </title>
+                      <desc id="viz-chart-desc">
+                        Graphique thermique recalculé en fonction des paramètres
+                        du modèle.
+                      </desc>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="viz-metrics" aria-label="Indicateurs clés">
+                  <div class="viz-metric">
+                    <p class="viz-metric-label">t_cible</p>
+                    <p class="viz-metric-value" id="metric-time">
+                      5&nbsp;h&nbsp;00&nbsp;min
+                    </p>
+                  </div>
+                  <div class="viz-metric">
+                    <p class="viz-metric-label">N_cible</p>
+                    <p class="viz-metric-value" id="metric-slaps">220 000</p>
+                  </div>
+                  <div class="viz-metric">
+                    <p class="viz-metric-label">E_baffe</p>
+                    <p class="viz-metric-value" id="metric-energy">
+                      ≈&nbsp;6,3&nbsp;J
+                    </p>
+                  </div>
+                  <div class="viz-metric">
+                    <p class="viz-metric-label">P_in</p>
+                    <p class="viz-metric-value" id="metric-power">81&nbsp;W</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <section class="viz-context" aria-label="Contexte et explications">
+              <div class="viz-context-block">
+                <h2 class="viz-context-title">Théorie</h2>
+                <p class="viz-context-copy">
+                  L'article ne résout pas l'évolution complète du champ
+                  thermique \(T(r,t)\). Il fait un bilan énergétique global,
+                  avec des températures et puissances moyennes sur la cuisson,
+                  puis utilise \(t_c \approx e^2 / D\) seulement comme ordre de
+                  grandeur du temps de diffusion. Cette page garde les mêmes
+                  paramètres physiques \((m, c_p, D, h, \sigma)\), mais passe à
+                  une résolution transitoire&nbsp;: à chaque instant, on
+                  recalcule le dépôt en surface, les pertes externes et la
+                  diffusion vers le cœur. On résout \(T=T(r,t)\) avec l'équation
+                  de diffusion sous symétrie sphérique&nbsp;: \(\dfrac{\partial
+                  T}{\partial t} = D\!\left(\dfrac{\partial^2 T}{\partial r^2} +
+                  \dfrac{2}{r}\dfrac{\partial T}{\partial r}\right)\), D le coef
+                  de diffusion. À la surface, on impose le flux net
+                  correspondant à la puissance injectée moins les pertes
+                  externes; côté cavité interne, on prend \(\dfrac{\partial
+                  T}{\partial r} \approx 0\).
+                </p>
+              </div>
+              <div class="viz-context-block">
+                <h2 class="viz-context-title">Simulation</h2>
+                <p class="viz-context-copy">
+                  Ici on ne suit donc plus une température moyenne unique mais
+                  un profil radial qui sépare explicitement surface et cœur.
+                  C'est ce choix qui fait apparaître le retard de diffusion
+                  interne, et donc une condition plus stricte pour atteindre la
+                  cible au cœur. Ce modèle est ainsi un peu plus pessimiste.
+                  Pour retrouver un cas où la cible est atteinte au cœur dans la
+                  fenêtre affichée, la page prend par défaut des réglages un peu
+                  rehaussés, notamment \(f = 17\,\mathrm{Hz}\) et une part
+                  déposée dans le poulet de \(55\,\%\).
+                </p>
+              </div>
+              <div class="viz-context-block">
+                <h2 class="viz-context-title">Lecture</h2>
+                <p class="viz-context-copy">
+                  La courbe rouge suit \(T_{\mathrm{cœur}}(t)\), la courbe jaune
+                  \(T_{\mathrm{surface}}(t)\), et le marqueur repère l'instant
+                  où \(T_{\mathrm{cœur}} = T_{\mathrm{cible}}\). Si la cible
+                  n'est pas atteinte en 8&nbsp;h, la température du cœur
+                  plafonne sous la consigne&nbsp;: la puissance injectée
+                  compense au mieux les pertes externes, sans suffire à porter
+                  le centre jusqu'à la cible.
+                </p>
+              </div>
+            </section>
+          </section>
+
+          <section
+            class="visualisation-panel"
+            data-view="sphere"
+            hidden
+            aria-label="Mode Vue 3D"
+          >
+            <div class="viz-workbench">
+              <aside class="viz-rail" aria-label="Paramètres du modèle">
+                <div class="viz-rail-head">
+                  <h2 class="viz-rail-title">Paramètres</h2>
+                  <button class="viz-reset" data-reset-trigger type="button">
+                    Reset
+                  </button>
+                </div>
+
+                <details class="viz-group" open>
+                  <summary class="viz-group-head">
+                    <span class="viz-group-label">impact</span>
+                    <span class="viz-group-toggle" aria-hidden="true"></span>
+                  </summary>
+
+                  <div class="viz-group-body">
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Fréquence</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="frequency"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="1"
+                        max="30"
+                        step="0.5"
+                        value="17"
+                        data-field="frequency"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Masse de la main</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="handMass"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="0.15"
+                        max="0.45"
+                        step="0.01"
+                        value="0.27"
+                        data-field="handMass"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Vitesse d'impact</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="impactSpeed"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="6"
+                        max="14"
+                        step="0.1"
+                        value="10"
+                        data-field="impactSpeed"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label"
+                          >Restitution élastique</span
+                        >
+                        <span
+                          class="viz-field-value"
+                          data-value-for="elasticLoss"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="0"
+                        max="3"
+                        step="0.1"
+                        value="1"
+                        data-field="elasticLoss"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label"
+                          >Part déposée dans le poulet</span
+                        >
+                        <span
+                          class="viz-field-value"
+                          data-value-for="thermalShare"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="0.3"
+                        max="0.8"
+                        step="0.01"
+                        value="0.55"
+                        data-field="thermalShare"
+                      />
+                    </label>
+                  </div>
+                </details>
+
+                <details class="viz-group" open>
+                  <summary class="viz-group-head">
+                    <span class="viz-group-label">poulet</span>
+                    <span class="viz-group-toggle" aria-hidden="true"></span>
+                  </summary>
+
+                  <div class="viz-group-body">
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Masse du poulet</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="chickenMass"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="1"
+                        max="3.5"
+                        step="0.1"
+                        value="2"
+                        data-field="chickenMass"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Épaisseur de coque</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="thicknessCm"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="3"
+                        max="7"
+                        step="0.1"
+                        value="5"
+                        data-field="thicknessCm"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Température cible</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="targetTemp"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="60"
+                        max="80"
+                        step="1"
+                        value="70"
+                        data-field="targetTemp"
+                      />
+                    </label>
+                  </div>
+                </details>
+
+                <details class="viz-group" open>
+                  <summary class="viz-group-head">
+                    <span class="viz-group-label">environnement</span>
+                    <span class="viz-group-toggle" aria-hidden="true"></span>
+                  </summary>
+
+                  <div class="viz-group-body">
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label"
+                          >Température ambiante</span
+                        >
+                        <span
+                          class="viz-field-value"
+                          data-value-for="ambientTemp"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="10"
+                        max="30"
+                        step="1"
+                        value="20"
+                        data-field="ambientTemp"
+                      />
+                    </label>
+
+                    <label class="viz-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Convection</span>
+                        <span
+                          class="viz-field-value"
+                          data-value-for="convection"
+                        ></span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        type="range"
+                        min="8"
+                        max="30"
+                        step="1"
+                        value="20"
+                        data-field="convection"
+                      />
+                    </label>
+                  </div>
+                </details>
+              </aside>
+
+              <section
+                class="viz-stage viz-stage-sphere"
+                aria-label="Champ thermique volumique"
+              >
+                <div class="viz-stage-head viz-stage-head-sphere">
+                  <h2 class="viz-stage-title">Champ thermique 3D / coupe</h2>
+
+                  <div class="viz-legend" aria-label="Échelle thermique">
+                    <span class="viz-legend-item" id="sphere-legend-min">
+                      20&nbsp;°C
+                    </span>
+                    <span
+                      class="viz-thermal-scale-bar"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="viz-legend-item" id="sphere-legend-max">
+                      78&nbsp;°C
+                    </span>
+                  </div>
+                </div>
+
+                <div class="viz-volume-shell">
+                  <div class="viz-volume-meta">
+                    <p class="viz-chart-note" id="sphere-note">
+                      La coupe lit le même champ \(T(r,t)\) que la courbe, mais
+                      point par point dans le volume.
+                    </p>
+                  </div>
+
+                  <div class="viz-chart-frame viz-volume-frame">
+                    <div class="viz-volume-grid">
+                      <section
+                        class="viz-volume-panel"
+                        aria-label="Vue volumique"
+                      >
+                        <div class="viz-volume-panel-head">
+                          <p class="viz-volume-panel-title">volume</p>
+                        </div>
+                        <div class="viz-canvas-shell viz-canvas-shell-volume">
+                          <canvas
+                            class="viz-volume-canvas"
+                            id="viz-volume-canvas"
+                            width="900"
+                            height="560"
+                          ></canvas>
+                          <div class="viz-volume-status" id="viz-volume-status">
+                            chargement du poulet…
+                          </div>
+                        </div>
+                      </section>
+
+                      <section
+                        class="viz-volume-panel"
+                        aria-label="Plan de coupe"
+                      >
+                        <div class="viz-volume-panel-head">
+                          <p class="viz-volume-panel-title">plan de coupe</p>
+                        </div>
+                        <div class="viz-canvas-shell viz-canvas-shell-slice">
+                          <canvas
+                            class="viz-slice-canvas"
+                            id="viz-slice-canvas"
+                            width="620"
+                            height="620"
+                          ></canvas>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+
+                  <div
+                    class="viz-volume-controls"
+                    aria-label="Contrôles du volume"
+                  >
+                    <div class="viz-volume-controls-top">
+                      <button
+                        class="viz-play"
+                        id="sphere-play"
+                        type="button"
+                        aria-pressed="false"
+                      >
+                        Play
+                      </button>
+
+                      <label class="viz-inline-field viz-inline-field-wide">
+                        <span class="viz-field-top">
+                          <span class="viz-field-label">Temps</span>
+                          <span class="viz-field-value" id="sphere-time-value">
+                            0&nbsp;min
+                          </span>
+                        </span>
+                        <input
+                          class="viz-range"
+                          id="sphere-time"
+                          type="range"
+                          min="0"
+                          max="480"
+                          step="1"
+                          value="0"
+                        />
+                        <span class="viz-inline-hints" aria-hidden="true">
+                          <span>0 h</span>
+                          <span>8 h</span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <label class="viz-inline-field">
+                      <span class="viz-field-top">
+                        <span class="viz-field-label">Profondeur de coupe</span>
+                        <span class="viz-field-value" id="sphere-depth-value">
+                          0&nbsp;cm
+                        </span>
+                      </span>
+                      <input
+                        class="viz-range"
+                        id="sphere-depth"
+                        type="range"
+                        min="0"
+                        max="1000"
+                        step="1"
+                        value="180"
+                      />
+                      <span class="viz-inline-hints" aria-hidden="true">
+                        <span id="sphere-depth-min-hint">0&nbsp;cm</span>
+                        <span id="sphere-depth-max-hint">0&nbsp;cm</span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div
+                    class="viz-sphere-metrics"
+                    aria-label="Indicateurs du volume"
+                  >
+                    <div class="viz-sphere-metric">
+                      <p class="viz-metric-label">T_cœur</p>
+                      <p class="viz-metric-value" id="sphere-metric-core">
+                        20&nbsp;°C
+                      </p>
+                    </div>
+                    <div class="viz-sphere-metric">
+                      <p class="viz-metric-label">T_surface</p>
+                      <p class="viz-metric-value" id="sphere-metric-surface">
+                        20&nbsp;°C
+                      </p>
+                    </div>
+                    <div class="viz-sphere-metric">
+                      <p class="viz-metric-label">V&nbsp;≥&nbsp;cible</p>
+                      <p class="viz-metric-value" id="sphere-metric-hot">
+                        0&nbsp;%
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <section class="viz-context" aria-label="Contexte volumique">
+              <div class="viz-context-block">
+                <h2 class="viz-context-title">Modèle simplifié</h2>
+                <p class="viz-context-copy">
+                  La vue en coupe garde le même modèle physique que la
+                  simulation par courbe : on réévalue le même champ thermique
+                  sur un maillage de points dans l'espace, et non sur la seule
+                  variable radiale de la courbe. En revanche, la géométrie
+                  affichée ne reprend pas une tranche du poulet 3D, mais plutôt
+                  une sphère épaisse, ou coque creuse, comme dans l'article, par
+                  choix de simplicité.
+                </p>
+              </div>
+              <div class="viz-context-block">
+                <h2 class="viz-context-title">Légende adaptative</h2>
+                <p class="viz-context-copy">
+                  Petite tricherie : l'échelle de température est recalée selon
+                  l'état affiché. La légende ne reste donc pas strictement fixe,
+                  ce qui permet de conserver un contraste lisible et de voir au
+                  mieux le gradient à tout instant de la cuisson, même quand les
+                  écarts deviennent faibles.
+                </p>
+              </div>
+              <div class="viz-context-block">
+                <h2 class="viz-context-title">Lecture</h2>
+                <p class="viz-context-copy">
+                  Tant que le gradient est fort, la surface se réchauffe plus
+                  vite que l'intérieur. Le slider déplace le plan de coupe de la
+                  surface vers le centre, et la cavité interne apparaît lorsque
+                  la coupe devient suffisamment profonde.
+                </p>
+              </div>
+            </section>
+          </section>
+        </main>
+
+        <div class="page-divider" aria-hidden="true"></div>
+
+        <footer class="page-footer">
+          <div class="footer-links">
+            <section class="footer-column footer-column-pages">
+              <p class="footer-heading">[pages]</p>
+              <div class="footer-stack">
+                <a class="label-upper footer-link" href="./diagram.html">
+                  DIAGRAMMES
+                </a>
+                <a class="label-upper footer-link" href="../index.html">
+                  ARTICLES
+                </a>
+                <a
+                  class="label-upper footer-link footer-link-subpage"
+                  href="./article.html"
+                >
+                  À COMBIEN DE G ÉQUIVAUT UNE BAFFE&nbsp;?
+                </a>
+                <a
+                  class="label-upper footer-link footer-link-subpage"
+                  href="./article-2.html"
+                >
+                  CUIRE UN POULET AVEC DES CLAQUES
+                </a>
+                <a class="label-upper footer-link is-active" href="#">
+                  VISUALISATIONS
+                </a>
+              </div>
+            </section>
+
+            <section class="footer-column footer-column-credits">
+              <p class="footer-heading">[crédits/inspiration]</p>
+              <div class="footer-stack">
+                <a
+                  class="label-upper footer-link"
+                  href="https://www.heatbureau.com/"
+                  target="_blank"
+                >
+                  INSPIRATION DESIGN : HEAT BUREAU
+                </a>
+                <a
+                  class="label-upper footer-link"
+                  href="https://www.hostwithclark.com/"
+                  target="_blank"
+                >
+                  ILLUSTRATIONS : CLARK
+                </a>
+                <a
+                  class="label-upper footer-link"
+                  href="https://skfb.ly/6XHDu"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="&quot;Roast chicken&quot; by daidaiaoko — licensed under CC BY 4.0."
+                >
+                  MODÈLE 3D : PAR DAIDAIAOKO, CC BY 4.0
+                </a>
+              </div>
+            </section>
+
+            <section class="footer-column footer-column-colophon">
+              <p class="footer-heading">[colophon]</p>
+              <div class="footer-stack">
+                <a
+                  class="label-upper footer-link"
+                  href="https://github.com/pierrelouis-cmrt/odg-capecl2A"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  CODE SOURCE : GITHUB
+                </a>
+                <a
+                  class="label-upper footer-link"
+                  href="https://threejs.org/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  3D : THREEJS
+                </a>
+                <p class="label-upper footer-fonts">
+                  TYPOGRAPHIE :
+                  <a
+                    class="footer-link-inline"
+                    href="https://fonts.google.com/specimen/Inter?query=inter"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    INTER
+                  </a>
+                  &amp;<br />
+                  <span class="footer-fonts-indent">TYPOGRAPHIE : </span>
+                  <a
+                    class="footer-link-inline"
+                    href="https://fonts.google.com/specimen/Geist+Mono"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GEIST MONO
+                  </a>
+                </p>
+              </div>
+            </section>
+
+            <section class="footer-column footer-column-about">
+              <p class="footer-heading">[à propos]</p>
+              <div class="footer-copy">
+                <p class="footer-copy-text">
+                  Compte rendu d'un projet de raisonnement par ordre de
+                  grandeur.
+                </p>
+                <p class="footer-copy-text">
+                  Le but : résoudre un problème ouvert via des estimations et un
+                  découpage en sous questions.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="footer-bottom">
+            <div class="footer-meta footer-meta-left">
+              <p class="copyright label-upper label-muted footer-meta-text">
+                <span>CAPECL-2026</span>
+              </p>
+              <p class="label-upper label-muted footer-meta-text">
+                GROUPE N°11 — 03/2026
+              </p>
+            </div>
+            <div class="footer-rule" aria-hidden="true"></div>
+            <div class="footer-meta footer-meta-right">
+              <p class="label-upper label-muted footer-meta-text">
+                LINE, ISSHAC, LUCAS, PIERRE-LOUIS
+              </p>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const btn = document.querySelector(".hamburger");
+        const backdrop = document.querySelector(".drawer-backdrop");
+        const drawerPanel = document.querySelector(".drawer-panel");
+        const pageMain = document.querySelector(".page-main");
+        const footer = document.querySelector(".page-footer");
+        const mobileFooterQuery = window.matchMedia("(max-width: 960px)");
+        const DRAWER_TRANSITION_MS = 500;
+        let drawerCloseTimer = 0;
+        let lastTouchY = 0;
+
+        const syncFooterHeight = () => {
+          if (!footer) return;
+
+          if (!mobileFooterQuery.matches) {
+            document.documentElement.style.removeProperty("--footer-height");
+            footer.style.removeProperty("min-height");
+            return;
+          }
+
+          footer.style.minHeight = "0px";
+          const nextHeight = Math.ceil(footer.scrollHeight);
+          footer.style.removeProperty("min-height");
+
+          if (nextHeight > 0) {
+            document.documentElement.style.setProperty(
+              "--footer-height",
+              `${nextHeight}px`,
+            );
+          }
+        };
+
+        const isDrawerScrollLocked = () =>
+          document.body.classList.contains("drawer-open") ||
+          document.body.classList.contains("drawer-closing");
+
+        const getDrawerScrollContainer = (target) => {
+          if (!(target instanceof Element)) return null;
+          return target.closest(".drawer-panel");
+        };
+
+        const canScrollWithin = (container, deltaY) => {
+          if (!container) return false;
+
+          const maxScrollTop = container.scrollHeight - container.clientHeight;
+          if (maxScrollTop <= 1) return false;
+          if (deltaY < 0) return container.scrollTop > 0;
+          if (deltaY > 0) return container.scrollTop < maxScrollTop - 1;
+          return true;
+        };
+
+        const preventBackgroundScroll = (event, deltaY) => {
+          if (!isDrawerScrollLocked()) return;
+          const container = getDrawerScrollContainer(event.target);
+          if (canScrollWithin(container, deltaY)) return;
+          event.preventDefault();
+        };
+
+        const setPageInert = (inert) => {
+          pageMain?.toggleAttribute("inert", inert);
+          footer?.toggleAttribute("inert", inert);
+        };
+
+        const focusWithoutScroll = (element) => {
+          if (!(element instanceof HTMLElement)) return;
+          try {
+            element.focus({ preventScroll: true });
+          } catch {
+            element.focus();
+          }
+        };
+
+        drawerPanel?.setAttribute("tabindex", "-1");
+
+        document.addEventListener(
+          "wheel",
+          (event) => preventBackgroundScroll(event, event.deltaY),
+          { passive: false },
+        );
+
+        document.addEventListener(
+          "touchstart",
+          (event) => {
+            if (!isDrawerScrollLocked()) return;
+            lastTouchY = event.touches[0]?.clientY ?? 0;
+          },
+          { passive: true },
+        );
+
+        document.addEventListener(
+          "touchmove",
+          (event) => {
+            const nextTouchY = event.touches[0]?.clientY ?? lastTouchY;
+            const deltaY = lastTouchY - nextTouchY;
+            lastTouchY = nextTouchY;
+            preventBackgroundScroll(event, deltaY);
+          },
+          { passive: false },
+        );
+
+        const setDrawerOpen = (open) => {
+          clearTimeout(drawerCloseTimer);
+
+          if (open) {
+            document.body.classList.add("drawer-open");
+            document.body.classList.remove("drawer-closing");
+            setPageInert(true);
+            requestAnimationFrame(() => focusWithoutScroll(drawerPanel));
+          } else {
+            document.body.classList.remove("drawer-open");
+            document.body.classList.add("drawer-closing");
+            setPageInert(true);
+            drawerCloseTimer = window.setTimeout(() => {
+              document.body.classList.remove("drawer-closing");
+              setPageInert(false);
+              focusWithoutScroll(btn);
+            }, DRAWER_TRANSITION_MS);
+          }
+
+          btn?.setAttribute("aria-expanded", String(open));
+          btn?.setAttribute(
+            "aria-label",
+            open ? "Fermer le menu" : "Ouvrir le menu",
+          );
+        };
+
+        const toggleDrawer = () => {
+          setDrawerOpen(!document.body.classList.contains("drawer-open"));
+        };
+
+        btn?.addEventListener("click", toggleDrawer);
+        backdrop?.addEventListener("click", toggleDrawer);
+        document.querySelectorAll(".drawer-link").forEach((link) => {
+          link.addEventListener("click", () => setDrawerOpen(false));
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            document.body.classList.contains("drawer-open")
+          ) {
+            toggleDrawer();
+          }
+        });
+
+        mobileFooterQuery.addEventListener("change", syncFooterHeight);
+        window.addEventListener("resize", syncFooterHeight);
+        window.addEventListener("load", syncFooterHeight);
+        syncFooterHeight();
+
+        const panels = document.querySelectorAll(".visualisation-panel");
+        const modeRadios = document.querySelectorAll(
+          ".visualisation-tab-radio",
+        );
+        const viewHashMap = {
+          courbe: "curve",
+          "boule-3d": "sphere",
+        };
+        const inputGroups = Array.from(
+          document.querySelectorAll("[data-field]"),
+        ).reduce((map, node) => {
+          const field = node.dataset.field;
+          if (!map[field]) map[field] = [];
+          map[field].push(node);
+          return map;
+        }, {});
+        const fieldNames = Object.keys(inputGroups);
+        const valueElements = Array.from(
+          document.querySelectorAll("[data-value-for]"),
+        ).reduce((map, node) => {
+          const field = node.dataset.valueFor;
+          if (!map[field]) map[field] = [];
+          map[field].push(node);
+          return map;
+        }, {});
+        const resetButtons = Array.from(
+          document.querySelectorAll("[data-reset-trigger]"),
+        );
+
+        const chart = document.getElementById("viz-chart");
+        const chartNote = document.getElementById("viz-chart-note");
+        const metricTime = document.getElementById("metric-time");
+        const metricSlaps = document.getElementById("metric-slaps");
+        const metricEnergy = document.getElementById("metric-energy");
+        const metricPower = document.getElementById("metric-power");
+
+        const volumeCanvas = document.getElementById("viz-volume-canvas");
+        const volumeStatus = document.getElementById("viz-volume-status");
+        const sliceCanvas = document.getElementById("viz-slice-canvas");
+        const sphereNote = document.getElementById("sphere-note");
+        const sphereTimeSlider = document.getElementById("sphere-time");
+        const sphereDepthSlider = document.getElementById("sphere-depth");
+        const spherePlayButton = document.getElementById("sphere-play");
+        const sphereTimeValue = document.getElementById("sphere-time-value");
+        const sphereDepthValue = document.getElementById("sphere-depth-value");
+        const sphereMetricCore = document.getElementById("sphere-metric-core");
+        const sphereMetricSurface = document.getElementById(
+          "sphere-metric-surface",
+        );
+        const sphereMetricHot = document.getElementById("sphere-metric-hot");
+        const sphereLegendMin = document.getElementById("sphere-legend-min");
+        const sphereLegendMax = document.getElementById("sphere-legend-max");
+        const sphereDepthMinHint = document.getElementById(
+          "sphere-depth-min-hint",
+        );
+        const sphereDepthMaxHint = document.getElementById(
+          "sphere-depth-max-hint",
+        );
+
+        const defaultParams = {
+          frequency: 17,
+          handMass: 0.27,
+          impactSpeed: 10,
+          elasticLoss: 1,
+          thermalShare: 0.55,
+          chickenMass: 2,
+          thicknessCm: 5,
+          targetTemp: 70,
+          ambientTemp: 20,
+          convection: 20,
+        };
+
+        const NBSP = "\u00A0";
+        const THERMAL_STOPS = [
+          { t: 0, color: [242, 205, 168] },
+          { t: 0.3, color: [232, 148, 103] },
+          { t: 0.62, color: [214, 79, 54] },
+          { t: 1, color: [156, 20, 18] },
+        ];
+
+        const formatters = {
+          frequency: (value) => `${value.toFixed(1)}${NBSP}Hz`,
+          handMass: (value) => `${value.toFixed(2)}${NBSP}kg`,
+          impactSpeed: (value) => `${value.toFixed(1)}${NBSP}m/s`,
+          elasticLoss: (value) => `${value.toFixed(1)}${NBSP}J`,
+          thermalShare: (value) => `${Math.round(value * 100)}${NBSP}%`,
+          chickenMass: (value) => `${value.toFixed(1)}${NBSP}kg`,
+          thicknessCm: (value) => `${value.toFixed(1)}${NBSP}cm`,
+          targetTemp: (value) => `${value.toFixed(0)}${NBSP}°C`,
+          ambientTemp: (value) => `${value.toFixed(0)}${NBSP}°C`,
+          convection: (value) => `${value.toFixed(0)}${NBSP}W/m²K`,
+        };
+
+        const sphereState = {
+          playing: false,
+          animationFrame: 0,
+          lastTimestamp: 0,
+          samplePosition: 0,
+          maxIndex: 0,
+          initialized: false,
+        };
+
+        let renderRaf = 0;
+        let sphereRenderRaf = 0;
+        let latestParams = null;
+        let latestResult = null;
+        let volumeGeometry = [];
+        let volumeGeometryKey = "";
+        const chickenState = {
+          ready: false,
+          failed: false,
+          promise: null,
+          THREE: null,
+          renderer: null,
+          scene: null,
+          camera: null,
+          root: null,
+          planeMesh: null,
+          modelRadius: 1,
+          modelHalfExtentX: 1,
+          modelHalfExtentY: 1,
+          modelHalfExtentZ: 1,
+          planeLocalX: 0,
+          currentSection: null,
+          meshEntries: [],
+        };
+
+        function clamp(value, min, max) {
+          return Math.max(min, Math.min(max, value));
+        }
+
+        function mix(start, end, ratio) {
+          return start + (end - start) * ratio;
+        }
+
+        function formatCompactNumber(value) {
+          return new Intl.NumberFormat("fr-FR", {
+            maximumFractionDigits: value >= 100 ? 0 : 1,
+          }).format(value);
+        }
+
+        function formatInteger(value) {
+          return new Intl.NumberFormat("fr-FR", {
+            maximumFractionDigits: 0,
+          }).format(Math.round(value));
+        }
+
+        function formatDuration(seconds) {
+          if (!Number.isFinite(seconds) || seconds < 0) return "—";
+          const roundedMinutes = Math.round(seconds / 60);
+          const hours = Math.floor(roundedMinutes / 60);
+          const minutes = roundedMinutes % 60;
+
+          if (hours <= 0) return `${minutes}${NBSP}min`;
+          return `${hours}${NBSP}h${NBSP}${String(minutes).padStart(2, "0")}${NBSP}min`;
+        }
+
+        function formatTemperature(value) {
+          return `${formatCompactNumber(value)}${NBSP}°C`;
+        }
+
+        function formatDepth(depthMeters) {
+          return `${formatCompactNumber(depthMeters * 100)}${NBSP}cm`;
+        }
+
+        function resizeCanvasToDisplaySize(canvas, maxPixelRatio = 1.2) {
+          if (!canvas) return false;
+
+          const pixelRatio = Math.min(
+            window.devicePixelRatio || 1,
+            maxPixelRatio,
+          );
+          const width = Math.max(
+            1,
+            Math.round(canvas.clientWidth * pixelRatio),
+          );
+          const height = Math.max(
+            1,
+            Math.round(canvas.clientHeight * pixelRatio),
+          );
+
+          if (canvas.width === width && canvas.height === height) {
+            return false;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          return true;
+        }
+
+        function smoothstep(edge0, edge1, value) {
+          const x = clamp(
+            (value - edge0) / Math.max(1e-6, edge1 - edge0),
+            0,
+            1,
+          );
+          return x * x * (3 - 2 * x);
+        }
+
+        function readParams() {
+          return fieldNames.reduce((acc, field) => {
+            acc[field] = Number(inputGroups[field][0].value);
+            return acc;
+          }, {});
+        }
+
+        function updateDisplayedValues(params) {
+          Object.entries(params).forEach(([key, value]) => {
+            const formatter = formatters[key];
+            if (!formatter || !valueElements[key]) return;
+
+            valueElements[key].forEach((node) => {
+              node.textContent = formatter(value);
+            });
+          });
+        }
+
+        function syncFieldGroup(field, value, source) {
+          inputGroups[field]?.forEach((input) => {
+            if (input !== source) {
+              input.value = value;
+            }
+          });
+        }
+
+        function buildPath(points) {
+          if (!points.length) return "";
+          return points
+            .map(
+              (point, index) =>
+                `${index === 0 ? "M" : "L"} ${point[0].toFixed(2)} ${point[1].toFixed(2)}`,
+            )
+            .join(" ");
+        }
+
+        function outerRadiusFromMass(mass, thickness, density) {
+          const targetVolume = mass / ((4 / 3) * Math.PI * density);
+          let lower = thickness + 1e-6;
+          let upper = 0.5;
+
+          for (let index = 0; index < 100; index += 1) {
+            const mid = (lower + upper) / 2;
+            const shellVolume = mid ** 3 - (mid - thickness) ** 3;
+
+            if (shellVolume > targetVolume) {
+              upper = mid;
+            } else {
+              lower = mid;
+            }
+          }
+
+          return (lower + upper) / 2;
+        }
+
+        function simulate(params) {
+          const cp = 4186;
+          const rho = 1000;
+          const lambda = 0.6;
+          const sigma = 5.67e-8;
+          const epsilon = 0.96;
+          const diffusivity = lambda / (rho * cp);
+          const shellThickness = Math.max(0.01, params.thicknessCm / 100);
+          const outerRadius = outerRadiusFromMass(
+            params.chickenMass,
+            shellThickness,
+            rho,
+          );
+          const innerRadius = outerRadius - shellThickness;
+          const area = 4 * Math.PI * outerRadius * outerRadius;
+          const ec = 0.5 * params.handMass * params.impactSpeed ** 2;
+          const eBaffe = Math.max(
+            0,
+            params.thermalShare * Math.max(0, ec - params.elasticLoss),
+          );
+          const inputPower = params.frequency * eBaffe;
+          const maxTime = 8 * 3600;
+          const suggestedDr = 0.002;
+          const radialSteps =
+            Math.max(14, Math.round(shellThickness / suggestedDr)) + 1;
+          const dr = shellThickness / (radialSteps - 1);
+          const stableDt = (0.24 * (dr * dr)) / diffusivity;
+          const dt = Math.min(1, Math.max(0.05, stableDt));
+          const sampleStep = 60;
+          const sampleStride = Math.max(1, Math.round(sampleStep / dt));
+          const radii = Array.from(
+            { length: radialSteps },
+            (_, index) => innerRadius + index * dr,
+          );
+          const samples = [];
+          let profile = Array(radialSteps).fill(params.ambientTemp);
+          let finalCore = params.ambientTemp;
+          let finalSurface = params.ambientTemp;
+          let targetTime = null;
+
+          const pushSample = (timeSeconds, snapshotProfile) => {
+            const copy = snapshotProfile.slice();
+            samples.push({
+              timeSeconds,
+              timeHours: timeSeconds / 3600,
+              core: copy[0],
+              surface: copy[radialSteps - 1],
+              profile: copy,
+            });
+          };
+
+          for (
+            let stepIndex = 0, time = 0;
+            time <= maxTime + 1e-9;
+            stepIndex += 1, time += dt
+          ) {
+            const coreTemp = profile[0];
+            const surfaceTemp = profile[radialSteps - 1];
+
+            if (stepIndex % sampleStride === 0) {
+              pushSample(time, profile);
+            }
+
+            if (targetTime === null && coreTemp >= params.targetTemp) {
+              targetTime = time;
+            }
+
+            if (time >= maxTime) {
+              finalCore = coreTemp;
+              finalSurface = surfaceTemp;
+
+              const lastSample = samples[samples.length - 1];
+              if (
+                !lastSample ||
+                Math.abs(lastSample.timeSeconds - time) > dt * 0.5
+              ) {
+                pushSample(time, profile);
+              }
+              break;
+            }
+
+            const surfaceKelvin = surfaceTemp + 273.15;
+            const ambientKelvin = params.ambientTemp + 273.15;
+            const convectiveLoss =
+              params.convection * area * (surfaceTemp - params.ambientTemp);
+            const radiativeLoss =
+              epsilon *
+              sigma *
+              area *
+              (surfaceKelvin ** 4 - ambientKelvin ** 4);
+            const evaporativeLoss = 3.9 * smoothstep(60, 70, surfaceTemp);
+            const inwardFluxDensity =
+              (inputPower - convectiveLoss - radiativeLoss - evaporativeLoss) /
+              area;
+
+            const ghostInner = profile[1];
+            const ghostOuter =
+              profile[radialSteps - 2] + (2 * dr * inwardFluxDensity) / lambda;
+            const nextProfile = profile.slice();
+
+            for (let index = 0; index < radialSteps; index += 1) {
+              const leftTemp = index === 0 ? ghostInner : profile[index - 1];
+              const rightTemp =
+                index === radialSteps - 1 ? ghostOuter : profile[index + 1];
+              const secondDerivative =
+                (rightTemp - 2 * profile[index] + leftTemp) / (dr * dr);
+              const firstDerivative = (rightTemp - leftTemp) / (2 * dr);
+
+              nextProfile[index] =
+                profile[index] +
+                dt *
+                  diffusivity *
+                  (secondDerivative + (2 / radii[index]) * firstDerivative);
+            }
+
+            profile = nextProfile;
+          }
+
+          return {
+            samples,
+            points: samples.map((sample) => ({
+              timeHours: sample.timeHours,
+              surface: sample.surface,
+              core: sample.core,
+            })),
+            targetReached: targetTime !== null,
+            targetTime: targetTime ?? Infinity,
+            eBaffe,
+            ec,
+            inputPower,
+            outerRadius,
+            innerRadius,
+            area,
+            shellThickness,
+            finalCore,
+            finalSurface,
+            dt,
+            radialSteps,
+            radii,
+            maxTime,
+            sampleStep,
+          };
+        }
+
+        function renderChart(params, result) {
+          const width = 860;
+          const height = 430;
+          const padding = { top: 28, right: 18, bottom: 52, left: 52 };
+          const innerWidth = width - padding.left - padding.right;
+          const innerHeight = height - padding.top - padding.bottom;
+          const maxHours = Math.max(
+            8,
+            result.points[result.points.length - 1]?.timeHours ?? 8,
+          );
+          const allTemps = result.points.flatMap((point) => [
+            point.surface,
+            point.core,
+            params.targetTemp,
+            params.ambientTemp,
+          ]);
+          const minTemp = Math.floor(
+            Math.min(...allTemps, params.ambientTemp) - 2,
+          );
+          const maxTemp = Math.ceil(
+            Math.max(...allTemps, params.targetTemp) + 4,
+          );
+          const xForHour = (hour) =>
+            padding.left + (hour / maxHours) * innerWidth;
+          const yForTemp = (temp) =>
+            padding.top +
+            (1 - (temp - minTemp) / Math.max(1, maxTemp - minTemp)) *
+              innerHeight;
+
+          const corePoints = result.points.map((point) => [
+            xForHour(point.timeHours),
+            yForTemp(point.core),
+          ]);
+          const surfacePoints = result.points.map((point) => [
+            xForHour(point.timeHours),
+            yForTemp(point.surface),
+          ]);
+          const corePath = buildPath(corePoints);
+          const surfacePath = buildPath(surfacePoints);
+          const targetY = yForTemp(params.targetTemp);
+          const targetMarker = result.targetReached
+            ? {
+                x: xForHour(result.targetTime / 3600),
+                y: yForTemp(params.targetTemp),
+              }
+            : null;
+
+          const horizontalTicks = 5;
+          const verticalTicks = 5;
+          let markup = `<rect x="0" y="0" width="${width}" height="${height}" fill="transparent"></rect>`;
+
+          for (let index = 0; index <= horizontalTicks; index += 1) {
+            const ratio = index / horizontalTicks;
+            const temp = minTemp + (1 - ratio) * (maxTemp - minTemp);
+            const y = padding.top + ratio * innerHeight;
+            markup += `
+              <line class="viz-chart-grid" x1="${padding.left}" y1="${y}" x2="${width - padding.right}" y2="${y}"></line>
+              <text class="viz-chart-axis viz-chart-axis-temp" x="${padding.left - 12}" y="${y + 4}" text-anchor="end">${Math.round(temp)}°</text>
+            `;
+          }
+
+          for (let index = 0; index <= verticalTicks; index += 1) {
+            const hour = (index / verticalTicks) * maxHours;
+            const x = xForHour(hour);
+            markup += `
+              <line class="viz-chart-grid viz-chart-grid-vertical" x1="${x}" y1="${padding.top}" x2="${x}" y2="${height - padding.bottom}"></line>
+              <text class="viz-chart-axis" x="${x}" y="${height - padding.bottom + 24}" text-anchor="middle">${hour.toFixed(hour % 1 === 0 ? 0 : 1)} h</text>
+            `;
+          }
+
+          markup += `
+            <line class="viz-chart-target" x1="${padding.left}" y1="${targetY}" x2="${width - padding.right}" y2="${targetY}"></line>
+            <path class="viz-chart-line viz-chart-line-surface" d="${surfacePath}"></path>
+            <path class="viz-chart-line viz-chart-line-core" d="${corePath}"></path>
+          `;
+
+          if (targetMarker) {
+            markup += `
+              <circle class="viz-chart-marker" cx="${targetMarker.x}" cy="${targetMarker.y}" r="5"></circle>
+              <text class="viz-chart-axis viz-chart-marker-label" x="${Math.min(width - padding.right - 4, targetMarker.x + 14)}" y="${targetMarker.y + 18}" text-anchor="start">
+                cœur atteint la cible
+              </text>
+            `;
+          }
+
+          chart.innerHTML = markup;
+
+          if (result.targetReached) {
+            chartNote.textContent = `Le cœur atteint ${params.targetTemp.toFixed(0)}${NBSP}°C après ${formatDuration(result.targetTime)}.`;
+            metricTime.textContent = formatDuration(result.targetTime);
+            metricSlaps.textContent = formatInteger(
+              params.frequency * result.targetTime,
+            );
+          } else {
+            chartNote.textContent = `Le cœur n’atteint pas ${params.targetTemp.toFixed(0)}${NBSP}°C en 8${NBSP}h ; il plafonne vers ${formatTemperature(result.finalCore)}.`;
+            metricTime.textContent = "non atteint";
+            metricSlaps.textContent = "—";
+          }
+
+          metricEnergy.textContent = `${formatCompactNumber(result.eBaffe)}${NBSP}J`;
+          metricPower.textContent = `${formatCompactNumber(result.inputPower)}${NBSP}W`;
+        }
+
+        function getSnapshotAtPosition(result, samplePosition) {
+          const maxIndex = Math.max(0, result.samples.length - 1);
+          const clampedPosition = clamp(samplePosition, 0, maxIndex);
+          const lowerIndex = Math.floor(clampedPosition);
+          const upperIndex = Math.min(maxIndex, lowerIndex + 1);
+          const ratio = clampedPosition - lowerIndex;
+          const first = result.samples[lowerIndex];
+          const second = result.samples[upperIndex];
+
+          if (!first) {
+            return {
+              timeSeconds: 0,
+              timeHours: 0,
+              core: 0,
+              surface: 0,
+              profile: [],
+            };
+          }
+
+          if (lowerIndex === upperIndex || !second) {
+            return {
+              timeSeconds: first.timeSeconds,
+              timeHours: first.timeHours,
+              core: first.core,
+              surface: first.surface,
+              profile: first.profile.slice(),
+            };
+          }
+
+          const profile = first.profile.map((value, index) =>
+            mix(value, second.profile[index], ratio),
+          );
+
+          return {
+            timeSeconds: mix(first.timeSeconds, second.timeSeconds, ratio),
+            timeHours: mix(first.timeHours, second.timeHours, ratio),
+            core: profile[0],
+            surface: profile[profile.length - 1],
+            profile,
+          };
+        }
+
+        function temperatureAtRadius(result, profile, radius) {
+          if (!profile.length) return latestParams?.ambientTemp ?? 20;
+          if (radius <= result.radii[0]) return profile[0];
+
+          const lastIndex = result.radii.length - 1;
+          if (radius >= result.radii[lastIndex]) return profile[lastIndex];
+
+          for (let index = 1; index < result.radii.length; index += 1) {
+            const rightRadius = result.radii[index];
+            if (radius > rightRadius) continue;
+
+            const leftRadius = result.radii[index - 1];
+            const ratio =
+              (radius - leftRadius) / Math.max(1e-9, rightRadius - leftRadius);
+            return mix(profile[index - 1], profile[index], ratio);
+          }
+
+          return profile[lastIndex];
+        }
+
+        function computeHotFraction(result, profile, threshold) {
+          let hotVolume = 0;
+          const totalVolume = result.outerRadius ** 3 - result.innerRadius ** 3;
+
+          for (let index = 0; index < result.radii.length - 1; index += 1) {
+            const r0 = result.radii[index];
+            const r1 = result.radii[index + 1];
+            const t0 = profile[index];
+            const t1 = profile[index + 1];
+            const segmentVolume = r1 ** 3 - r0 ** 3;
+
+            if (t0 >= threshold && t1 >= threshold) {
+              hotVolume += segmentVolume;
+              continue;
+            }
+
+            if ((t0 - threshold) * (t1 - threshold) >= 0) continue;
+
+            const ratio = clamp(
+              (threshold - t0) / Math.max(1e-9, t1 - t0),
+              0,
+              1,
+            );
+            const thresholdRadius = mix(r0, r1, ratio);
+
+            if (t0 >= threshold) {
+              hotVolume += thresholdRadius ** 3 - r0 ** 3;
+            } else {
+              hotVolume += r1 ** 3 - thresholdRadius ** 3;
+            }
+          }
+
+          return clamp(hotVolume / Math.max(1e-9, totalVolume), 0, 1);
+        }
+
+        function thermalRgb(temp, minTemp, maxTemp) {
+          const normalized = clamp(
+            (temp - minTemp) / Math.max(1e-6, maxTemp - minTemp),
+            0,
+            1,
+          );
+          const upperIndex = THERMAL_STOPS.findIndex(
+            (stop) => normalized <= stop.t,
+          );
+
+          if (upperIndex <= 0) return THERMAL_STOPS[0].color;
+          if (upperIndex === -1) {
+            return THERMAL_STOPS[THERMAL_STOPS.length - 1].color;
+          }
+
+          const lower = THERMAL_STOPS[upperIndex - 1];
+          const upper = THERMAL_STOPS[upperIndex];
+          const ratio =
+            (normalized - lower.t) / Math.max(1e-6, upper.t - lower.t);
+
+          return lower.color.map((channel, index) =>
+            Math.round(mix(channel, upper.color[index], ratio)),
+          );
+        }
+
+        function boostChickenDisplayColor(red, green, blue) {
+          const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+          const saturationBoost = 1.28;
+          const contrastBoost = 1.08;
+          const darkenFactor = 0.94;
+
+          return [red, green, blue].map((channel) => {
+            const saturated =
+              luminance + (channel - luminance) * saturationBoost;
+            const contrasted = 128 + (saturated - 128) * contrastBoost;
+            return Math.round(clamp(contrasted * darkenFactor, 0, 255));
+          });
+        }
+
+        function getThermalWindow(params, snapshot) {
+          const gradient = Math.max(0.45, snapshot.surface - snapshot.core);
+          const localMin = snapshot.core - Math.max(1.2, gradient * 0.26);
+          const localMax = snapshot.surface + Math.max(1.4, gradient * 0.34);
+          const globalMin = Math.min(params.ambientTemp, snapshot.core) - 1;
+          const globalMax = Math.max(
+            params.targetTemp + 8,
+            snapshot.surface + 4,
+            snapshot.core + 3,
+          );
+
+          return {
+            min: mix(globalMin, localMin, 0.93),
+            max: mix(globalMax, localMax, 0.92),
+          };
+        }
+
+        function getChickenSectionGeometry(result, planeX) {
+          const planeNorm = clamp(planeX / result.outerRadius, 0, 1);
+          const outerSliceNorm = Math.sqrt(
+            Math.max(0, 1 - planeNorm * planeNorm),
+          );
+          const innerNorm = result.innerRadius / result.outerRadius;
+          const cavityNorm =
+            planeNorm < innerNorm
+              ? Math.sqrt(
+                  Math.max(0, innerNorm * innerNorm - planeNorm * planeNorm),
+                )
+              : 0;
+
+          return {
+            planeNorm,
+            outerSliceNorm,
+            cavityNorm,
+            cavityRatio:
+              cavityNorm > 0.001 && outerSliceNorm > 0.001
+                ? cavityNorm / outerSliceNorm
+                : 0,
+          };
+        }
+
+        function setSpherePlaying(playing) {
+          sphereState.playing = playing;
+          spherePlayButton.setAttribute("aria-pressed", String(playing));
+          spherePlayButton.textContent = playing ? "Pause" : "Play";
+
+          if (!playing) {
+            sphereState.lastTimestamp = 0;
+            if (sphereState.animationFrame) {
+              cancelAnimationFrame(sphereState.animationFrame);
+              sphereState.animationFrame = 0;
+            }
+            return;
+          }
+
+          if (sphereState.samplePosition >= sphereState.maxIndex) {
+            sphereState.samplePosition = 0;
+            sphereTimeSlider.value = "0";
+            scheduleSphereRender();
+          }
+
+          const tick = (timestamp) => {
+            if (!sphereState.playing) return;
+
+            if (!sphereState.lastTimestamp) {
+              sphereState.lastTimestamp = timestamp;
+            }
+
+            const delta = timestamp - sphereState.lastTimestamp;
+            sphereState.lastTimestamp = timestamp;
+            sphereState.samplePosition = clamp(
+              sphereState.samplePosition + delta / 42,
+              0,
+              sphereState.maxIndex,
+            );
+            sphereTimeSlider.value = String(
+              Math.round(sphereState.samplePosition),
+            );
+            scheduleSphereRender();
+
+            if (sphereState.samplePosition >= sphereState.maxIndex) {
+              setSpherePlaying(false);
+              return;
+            }
+
+            sphereState.animationFrame = requestAnimationFrame(tick);
+          };
+
+          sphereState.animationFrame = requestAnimationFrame(tick);
+        }
+
+        function getSelectedMode() {
+          return (
+            [...modeRadios].find((radio) => radio.checked)?.value || "curve"
+          );
+        }
+
+        function syncModeHash(mode) {
+          const hash = mode === "sphere" ? "boule-3d" : "courbe";
+          const url = new URL(window.location.href);
+          url.hash = hash;
+          const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+          const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+          if (nextUrl === currentUrl) return;
+          window.history.replaceState(null, "", nextUrl);
+        }
+
+        function getModeFromHash() {
+          const rawHash = window.location.hash.replace(/^#/, "");
+          return viewHashMap[rawHash] || null;
+        }
+
+        function setMode(mode, { updateHash = true } = {}) {
+          const nextMode = mode === "sphere" ? "sphere" : "curve";
+
+          panels.forEach((panel) => {
+            const isActive = panel.dataset.view === nextMode;
+            panel.toggleAttribute("hidden", !isActive);
+          });
+
+          modeRadios.forEach((radio) => {
+            radio.checked = radio.value === nextMode;
+          });
+
+          if (updateHash) {
+            syncModeHash(nextMode);
+          }
+
+          if (nextMode !== "sphere") {
+            setSpherePlaying(false);
+          } else {
+            scheduleSphereRender();
+          }
+        }
+
+        function rebuildVolumeGeometry(result) {
+          const innerNorm = result.innerRadius / result.outerRadius;
+          const nextKey = `${innerNorm.toFixed(6)}:${result.radialSteps}`;
+          if (nextKey === volumeGeometryKey) return;
+
+          volumeGeometryKey = nextKey;
+          volumeGeometry = [];
+
+          const radialBands = 14;
+
+          for (let rIndex = 0; rIndex < radialBands; rIndex += 1) {
+            const shellRatio = (rIndex + 0.35) / radialBands;
+            const radiusNorm = innerNorm + shellRatio * (1 - innerNorm);
+            const polarSteps = 10 + rIndex;
+            const azimuthSteps = 22 + rIndex * 2;
+
+            for (let thetaIndex = 0; thetaIndex < polarSteps; thetaIndex += 1) {
+              const theta = (Math.PI * (thetaIndex + 0.5)) / polarSteps;
+              const sinTheta = Math.sin(theta);
+              const cosTheta = Math.cos(theta);
+
+              for (let phiIndex = 0; phiIndex < azimuthSteps; phiIndex += 1) {
+                const phase = thetaIndex % 2 === 0 ? 0.5 : 0;
+                const phi = (2 * Math.PI * (phiIndex + phase)) / azimuthSteps;
+                const x = radiusNorm * sinTheta * Math.cos(phi);
+                const y = radiusNorm * cosTheta;
+                const z = radiusNorm * sinTheta * Math.sin(phi);
+
+                volumeGeometry.push({
+                  x,
+                  y,
+                  z,
+                  radiusMeters: radiusNorm * result.outerRadius,
+                  shellRatio,
+                  depth: x * 1.24 + z * 0.56 - y * 0.08,
+                });
+              }
+            }
+          }
+
+          volumeGeometry.sort((left, right) => left.depth - right.depth);
+        }
+
+        async function loadChickenModel(loader) {
+          const candidateUrls = [
+            new URL("../assets/roast_chicken.glb", window.location.href).href,
+            new URL("./assets/roast_chicken.glb", window.location.href).href,
+            new URL("/assets/roast_chicken.glb", window.location.origin).href,
+          ];
+          const triedUrls = [];
+          let lastError = null;
+
+          for (const url of [...new Set(candidateUrls)]) {
+            triedUrls.push(url);
+            try {
+              return await loader.loadAsync(url);
+            } catch (error) {
+              lastError = error;
+            }
+          }
+
+          if (lastError instanceof Error) {
+            lastError.message = `${lastError.message}\nTried GLB URLs: ${triedUrls.join(", ")}`;
+          }
+
+          throw lastError ?? new Error(`Unable to load roast_chicken.glb from ${triedUrls.join(", ")}`);
+        }
+
+        async function ensureChickenScene() {
+          if (!volumeCanvas) return false;
+          if (chickenState.ready) return true;
+          if (chickenState.failed) return false;
+          if (chickenState.promise) return chickenState.promise;
+
+          volumeStatus?.removeAttribute("hidden");
+          volumeStatus.textContent = "chargement du poulet…";
+
+          chickenState.promise = (async () => {
+            try {
+              const [THREE, { GLTFLoader }] = await Promise.all([
+                import("three"),
+                import("three/addons/loaders/GLTFLoader.js"),
+              ]);
+              chickenState.THREE = THREE;
+
+              const renderer = new THREE.WebGLRenderer({
+                canvas: volumeCanvas,
+                alpha: true,
+                antialias: true,
+                powerPreference: "high-performance",
+              });
+              renderer.setClearAlpha(0);
+              renderer.localClippingEnabled = true;
+              renderer.outputColorSpace = THREE.SRGBColorSpace;
+              chickenState.renderer = renderer;
+
+              const scene = new THREE.Scene();
+              chickenState.scene = scene;
+
+              const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 20);
+              chickenState.camera = camera;
+
+              const hemi = new THREE.HemisphereLight(0xf7eadf, 0x090705, 0.42);
+              scene.add(hemi);
+
+              const keyLight = new THREE.DirectionalLight(0xfff3ea, 0.96);
+              keyLight.position.set(1.9, 1.5, 2.4);
+              scene.add(keyLight);
+
+              const fillLight = new THREE.DirectionalLight(0xffc7a3, 0.18);
+              fillLight.position.set(-1.2, 0.65, -0.8);
+              scene.add(fillLight);
+
+              const rimLight = new THREE.DirectionalLight(0xffd2be, 0.12);
+              rimLight.position.set(0.2, -0.8, 1.6);
+              scene.add(rimLight);
+
+              const loader = new GLTFLoader();
+              const gltf = await loadChickenModel(loader);
+              const sourceRoot = gltf.scene || gltf.scenes?.[0];
+              sourceRoot.updateMatrixWorld(true);
+
+              const worldBox = new THREE.Box3().setFromObject(sourceRoot);
+              const center = worldBox.getCenter(new THREE.Vector3());
+              const maxDimension = Math.max(
+                worldBox.max.x - worldBox.min.x,
+                worldBox.max.y - worldBox.min.y,
+                worldBox.max.z - worldBox.min.z,
+              );
+              const uniformScale = 1.95 / Math.max(1e-6, maxDimension);
+              const root = new THREE.Group();
+              const meshEntries = [];
+
+              sourceRoot.traverse((node) => {
+                if (!node.isMesh || !node.geometry?.attributes?.position)
+                  return;
+
+                const geometry = node.geometry.clone();
+                geometry.applyMatrix4(node.matrixWorld);
+                geometry.translate(-center.x, -center.y, -center.z);
+                geometry.scale(uniformScale, uniformScale, uniformScale);
+                geometry.computeVertexNormals();
+
+                const positionAttr = geometry.getAttribute("position");
+                const vertexCount = positionAttr.count;
+                const colorAttr = new THREE.BufferAttribute(
+                  new Float32Array(vertexCount * 3),
+                  3,
+                );
+                geometry.setAttribute("color", colorAttr);
+
+                const material = new THREE.MeshStandardMaterial({
+                  vertexColors: true,
+                  roughness: 0.82,
+                  metalness: 0,
+                  side: THREE.DoubleSide,
+                });
+
+                const mesh = new THREE.Mesh(geometry, material);
+                root.add(mesh);
+
+                meshEntries.push({
+                  mesh,
+                  colors: colorAttr.array,
+                  colorAttr,
+                  radiusNorms: new Float32Array(vertexCount),
+                });
+              });
+
+              root.rotation.set(0.15, -0.78, 0);
+              scene.add(root);
+
+              const modelBox = new THREE.Box3().setFromObject(root);
+              const modelSphere = modelBox.getBoundingSphere(
+                new THREE.Sphere(),
+              );
+              const modelSize = modelBox.getSize(new THREE.Vector3());
+
+              chickenState.root = root;
+              chickenState.meshEntries = meshEntries;
+              chickenState.modelRadius = modelSphere.radius;
+              chickenState.modelHalfExtentX = modelSize.x * 0.5;
+              chickenState.modelHalfExtentY = modelSize.y * 0.5;
+              chickenState.modelHalfExtentZ = modelSize.z * 0.5;
+
+              const planeMesh = new THREE.Mesh(
+                new THREE.PlaneGeometry(
+                  chickenState.modelHalfExtentZ * 2.25,
+                  chickenState.modelHalfExtentY * 2.15,
+                ),
+                new THREE.MeshBasicMaterial({
+                  color: 0xf1d1d1,
+                  transparent: true,
+                  opacity: 0.16,
+                  side: THREE.DoubleSide,
+                  depthWrite: false,
+                }),
+              );
+              planeMesh.rotation.y = Math.PI / 2;
+              planeMesh.renderOrder = 4;
+              root.add(planeMesh);
+              chickenState.planeMesh = planeMesh;
+
+              meshEntries.forEach((entry) => {
+                const positions =
+                  entry.mesh.geometry.getAttribute("position").array;
+
+                for (
+                  let index = 0;
+                  index < entry.radiusNorms.length;
+                  index += 1
+                ) {
+                  const offset = index * 3;
+                  entry.radiusNorms[index] =
+                    Math.hypot(
+                      positions[offset],
+                      positions[offset + 1],
+                      positions[offset + 2],
+                    ) / Math.max(1e-6, chickenState.modelRadius);
+                }
+              });
+
+              const distance =
+                modelSphere.radius / Math.sin((camera.fov * Math.PI) / 360);
+              camera.position.set(
+                modelSphere.radius * 0.42,
+                modelSphere.radius * 0.18,
+                distance * 0.84,
+              );
+              camera.lookAt(0, modelSphere.radius * 0.04, 0);
+
+              chickenState.ready = true;
+              volumeStatus?.setAttribute("hidden", "");
+              requestAnimationFrame(() => {
+                if (typeof render === "function") render();
+              });
+              return true;
+            } catch (error) {
+              chickenState.failed = true;
+              volumeStatus?.removeAttribute("hidden");
+              volumeStatus.textContent = "fallback volumique";
+              console.error(error);
+              requestAnimationFrame(() => {
+                if (typeof render === "function") render();
+              });
+              return false;
+            }
+          })();
+
+          return chickenState.promise;
+        }
+
+        function resizeChickenRenderers() {
+          if (
+            !chickenState.ready ||
+            !chickenState.renderer ||
+            !chickenState.camera ||
+            !volumeCanvas
+          ) {
+            return;
+          }
+
+          const width = Math.max(1, Math.round(volumeCanvas.clientWidth));
+          const height = Math.max(1, Math.round(volumeCanvas.clientHeight));
+          const aspect = width / Math.max(1, height);
+          const fov =
+            aspect < 0.82 ? 35 : aspect < 1.1 ? 31 : aspect < 1.45 ? 28 : 26;
+          const distance =
+            chickenState.modelRadius / Math.tan((fov * Math.PI) / 360);
+          const distanceFactor =
+            aspect < 0.82
+              ? 0.72
+              : aspect < 1.1
+                ? 0.75
+                : aspect < 1.45
+                  ? 0.8
+                  : 0.84;
+
+          chickenState.renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio || 1, 1.2),
+          );
+          chickenState.renderer.setSize(width, height, false);
+          chickenState.camera.fov = fov;
+          chickenState.camera.position.set(
+            chickenState.modelRadius * 0.42,
+            chickenState.modelRadius * 0.18,
+            distance * distanceFactor,
+          );
+          chickenState.camera.lookAt(0, chickenState.modelRadius * 0.04, 0);
+          chickenState.camera.aspect = width / height;
+          chickenState.camera.updateProjectionMatrix();
+        }
+
+        function updateChickenCutState(params, result, snapshot, planeX) {
+          if (
+            !chickenState.ready ||
+            !chickenState.root ||
+            !chickenState.planeMesh
+          ) {
+            return null;
+          }
+
+          const thermalWindow = getThermalWindow(params, snapshot);
+          const section = getChickenSectionGeometry(result, planeX);
+          const planeLocalX = section.planeNorm * chickenState.modelHalfExtentX;
+          chickenState.planeLocalX = planeLocalX;
+          chickenState.currentSection = section;
+          chickenState.planeMesh.position.set(planeLocalX, 0, 0);
+
+          chickenState.planeMesh.material.color.setRGB(0.68, 0.68, 0.68);
+          chickenState.planeMesh.material.opacity =
+            0.12 + (1 - section.planeNorm) * 0.1;
+
+          chickenState.meshEntries.forEach((entry) => {
+            for (let index = 0; index < entry.radiusNorms.length; index += 1) {
+              const [red, green, blue] = thermalRgb(
+                snapshot.surface,
+                thermalWindow.min,
+                thermalWindow.max,
+              );
+              const [displayRed, displayGreen, displayBlue] =
+                boostChickenDisplayColor(red, green, blue);
+              const offset = index * 3;
+              entry.colors[offset] = displayRed / 255;
+              entry.colors[offset + 1] = displayGreen / 255;
+              entry.colors[offset + 2] = displayBlue / 255;
+            }
+
+            entry.colorAttr.needsUpdate = true;
+          });
+
+          return section;
+        }
+
+        function renderChickenVolume(params, result, snapshot, planeX) {
+          if (
+            !chickenState.ready ||
+            !chickenState.THREE ||
+            !chickenState.renderer ||
+            !chickenState.scene ||
+            !chickenState.camera ||
+            !chickenState.root ||
+            !chickenState.planeMesh
+          ) {
+            return false;
+          }
+
+          resizeChickenRenderers();
+          const section = updateChickenCutState(
+            params,
+            result,
+            snapshot,
+            planeX,
+          );
+          if (!section) return false;
+
+          chickenState.renderer.render(chickenState.scene, chickenState.camera);
+          return true;
+        }
+
+        function renderVolumeCanvas(params, result, snapshot, planeX) {
+          ensureChickenScene();
+
+          if (renderChickenVolume(params, result, snapshot, planeX)) {
+            volumeStatus?.setAttribute("hidden", "");
+            return;
+          }
+
+          if (!chickenState.failed) return;
+
+          const context = volumeCanvas?.getContext("2d");
+          if (!context) return;
+          resizeCanvasToDisplaySize(volumeCanvas);
+
+          const { width, height } = volumeCanvas;
+          context.clearRect(0, 0, width, height);
+
+          const background = context.createRadialGradient(
+            width * 0.22,
+            height * 0.18,
+            10,
+            width * 0.52,
+            height * 0.52,
+            width * 0.74,
+          );
+          background.addColorStop(0, "rgba(22, 20, 16, 0.05)");
+          background.addColorStop(1, "rgba(22, 20, 16, 0)");
+          context.fillStyle = background;
+          context.fillRect(0, 0, width, height);
+
+          const outerRadius = result.outerRadius;
+          const planeNorm = clamp(planeX / outerRadius, 0, 1);
+          const sliceNorm = Math.sqrt(Math.max(0, 1 - planeNorm * planeNorm));
+          const cavityNorm =
+            planeNorm < result.innerRadius / outerRadius
+              ? Math.sqrt(
+                  Math.max(
+                    0,
+                    (result.innerRadius / outerRadius) ** 2 - planeNorm ** 2,
+                  ),
+                )
+              : 0;
+          const scale = Math.min(width * 0.24, height * 0.345);
+          const centerX = width * 0.53;
+          const centerY = height * 0.57;
+          const planeCenterX = centerX - planeNorm * scale * 0.72;
+          const planeCenterY = centerY - planeNorm * scale * 0.24;
+          const thermalWindow = getThermalWindow(params, snapshot);
+          const cutBand = 0.04;
+
+          context.strokeStyle = "rgba(30, 28, 23, 0.12)";
+          context.lineWidth = 1;
+          context.beginPath();
+          context.moveTo(centerX + scale * 0.86, centerY - scale * 0.28);
+          context.lineTo(planeCenterX + sliceNorm * scale * 0.98, planeCenterY);
+          context.stroke();
+
+          volumeGeometry.forEach((point) => {
+            if (point.x > planeNorm) return;
+
+            const x = centerX + (point.z * 0.96 - point.x * 0.72) * scale;
+            const y = centerY + (point.y - point.x * 0.24) * scale;
+            const [red, green, blue] = thermalRgb(
+              temperatureAtRadius(result, snapshot.profile, point.radiusMeters),
+              thermalWindow.min,
+              thermalWindow.max,
+            );
+            const cutDistance = Math.abs(point.x - planeNorm);
+            const onCut = cutDistance < cutBand;
+            const cutEmphasis = clamp(1 - cutDistance / cutBand, 0, 1);
+            const alpha = onCut
+              ? 0.88 + cutEmphasis * 0.1
+              : 0.22 + point.shellRatio * 0.26;
+            const size = onCut
+              ? 3.2 + cutEmphasis * 2.2
+              : 1.7 + point.shellRatio * 1.65;
+
+            context.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha.toFixed(3)})`;
+            context.fillRect(x - size / 2, y - size / 2, size, size);
+          });
+
+          if (sliceNorm > 0.004) {
+            context.strokeStyle = "rgba(30, 28, 23, 0.22)";
+            context.lineWidth = 1.25;
+            context.beginPath();
+            context.ellipse(
+              planeCenterX,
+              planeCenterY,
+              sliceNorm * scale * 0.96,
+              sliceNorm * scale,
+              0,
+              0,
+              Math.PI * 2,
+            );
+            context.stroke();
+          }
+
+          if (cavityNorm > 0.004) {
+            context.setLineDash([4, 5]);
+            context.strokeStyle = "rgba(30, 28, 23, 0.18)";
+            context.beginPath();
+            context.ellipse(
+              planeCenterX,
+              planeCenterY,
+              cavityNorm * scale * 0.96,
+              cavityNorm * scale,
+              0,
+              0,
+              Math.PI * 2,
+            );
+            context.stroke();
+            context.setLineDash([]);
+          }
+
+          context.fillStyle = "rgba(30, 28, 23, 0.58)";
+          context.font = '11px "Geist Mono", monospace';
+          context.textBaseline = "bottom";
+          context.fillText(
+            "plan de coupe",
+            planeCenterX - 38,
+            planeCenterY - sliceNorm * scale - 12,
+          );
+        }
+
+        function renderSliceCanvas(params, result, snapshot, planeX) {
+          const context = sliceCanvas?.getContext("2d");
+          if (!context) return;
+          resizeCanvasToDisplaySize(sliceCanvas);
+
+          const { width, height } = sliceCanvas;
+          context.clearRect(0, 0, width, height);
+
+          const planeNorm = clamp(planeX / result.outerRadius, 0, 1);
+          const outerSliceNorm = Math.sqrt(
+            Math.max(0, 1 - planeNorm * planeNorm),
+          );
+          const innerNorm = result.innerRadius / result.outerRadius;
+          const cavityNorm =
+            planeNorm < innerNorm
+              ? Math.sqrt(
+                  Math.max(0, innerNorm * innerNorm - planeNorm * planeNorm),
+                )
+              : 0;
+          const radiusPx = Math.min(width, height) * 0.425;
+          const centerX = width / 2;
+          const centerY = height / 2;
+          const scale = radiusPx / Math.max(0.001, outerSliceNorm);
+          const thermalWindow = getThermalWindow(params, snapshot);
+          const imageData = context.createImageData(width, height);
+          const { data } = imageData;
+          const outerSliceNormSquared = outerSliceNorm * outerSliceNorm;
+          const cavityNormSquared = cavityNorm * cavityNorm;
+          const startX = Math.floor(centerX - outerSliceNorm * scale);
+          const endX = Math.ceil(centerX + outerSliceNorm * scale);
+          const startY = Math.floor(centerY - outerSliceNorm * scale);
+          const endY = Math.ceil(centerY + outerSliceNorm * scale);
+
+          for (let y = startY; y <= endY; y += 1) {
+            if (y < 0 || y >= height) continue;
+
+            const v = (y - centerY) / scale;
+
+            for (let x = startX; x <= endX; x += 1) {
+              if (x < 0 || x >= width) continue;
+
+              const u = (x - centerX) / scale;
+              const radialPlaneSquared = u * u + v * v;
+              if (radialPlaneSquared > outerSliceNormSquared) continue;
+
+              const pixelIndex = (y * width + x) * 4;
+
+              if (radialPlaneSquared < cavityNormSquared) {
+                data[pixelIndex] = 0;
+                data[pixelIndex + 1] = 0;
+                data[pixelIndex + 2] = 0;
+                data[pixelIndex + 3] = 0;
+                continue;
+              }
+
+              const radiusNorm = Math.sqrt(
+                planeNorm * planeNorm + radialPlaneSquared,
+              );
+              const radius = radiusNorm * result.outerRadius;
+              const [red, green, blue] = thermalRgb(
+                temperatureAtRadius(result, snapshot.profile, radius),
+                thermalWindow.min,
+                thermalWindow.max,
+              );
+
+              data[pixelIndex] = red;
+              data[pixelIndex + 1] = green;
+              data[pixelIndex + 2] = blue;
+              data[pixelIndex + 3] = 255;
+            }
+          }
+
+          context.putImageData(imageData, 0, 0);
+
+          const backdrop = context.createRadialGradient(
+            width * 0.28,
+            height * 0.24,
+            12,
+            width * 0.5,
+            height * 0.5,
+            width * 0.78,
+          );
+          backdrop.addColorStop(0, "rgba(20, 18, 15, 0.04)");
+          backdrop.addColorStop(1, "rgba(20, 18, 15, 0)");
+          context.globalCompositeOperation = "destination-over";
+          context.fillStyle = backdrop;
+          context.fillRect(0, 0, width, height);
+          context.globalCompositeOperation = "source-over";
+
+          context.strokeStyle = "rgba(30, 28, 23, 0.26)";
+          context.lineWidth = 1.25;
+          context.beginPath();
+          context.arc(centerX, centerY, outerSliceNorm * scale, 0, Math.PI * 2);
+          context.stroke();
+
+          if (cavityNorm > 0.004) {
+            context.setLineDash([4, 5]);
+            context.strokeStyle = "rgba(30, 28, 23, 0.12)";
+            context.beginPath();
+            context.arc(centerX, centerY, cavityNorm * scale, 0, Math.PI * 2);
+            context.stroke();
+            context.setLineDash([]);
+          }
+        }
+
+        function updateSphereBounds(result) {
+          const maxIndex = Math.max(0, result.samples.length - 1);
+          if (!sphereState.initialized) {
+            sphereState.samplePosition = result.targetReached
+              ? clamp(
+                  Math.round(result.targetTime / result.sampleStep),
+                  0,
+                  maxIndex,
+                )
+              : maxIndex;
+            sphereState.initialized = true;
+          } else if (sphereState.maxIndex > 0) {
+            const ratio = sphereState.samplePosition / sphereState.maxIndex;
+            sphereState.samplePosition = clamp(ratio * maxIndex, 0, maxIndex);
+          } else {
+            sphereState.samplePosition = clamp(
+              sphereState.samplePosition,
+              0,
+              maxIndex,
+            );
+          }
+
+          sphereState.maxIndex = maxIndex;
+          sphereTimeSlider.max = String(maxIndex);
+          sphereTimeSlider.value = String(
+            Math.round(sphereState.samplePosition),
+          );
+        }
+
+        function describeSphereState(result, snapshot, hotFraction, planeX) {
+          const gradient = snapshot.surface - snapshot.core;
+          const gradientText =
+            gradient < 2
+              ? hotFraction <= 0.001
+                ? "le volume est encore quasiment uniforme."
+                : "le gradient radial est presque effacé."
+              : gradient > 18
+                ? "la surface garde une nette avance sur les couches profondes."
+                : gradient > 8
+                  ? "le gradient radial reste très lisible."
+                  : "le gradient radial commence à s'aplanir.";
+
+          return `À ${formatDuration(snapshot.timeSeconds)}, ${gradientText}`;
+        }
+
+        function renderSphere(params, result) {
+          if (!sphereTimeSlider || !sphereDepthSlider) return;
+
+          updateSphereBounds(result);
+          rebuildVolumeGeometry(result);
+          sphereState.samplePosition = clamp(
+            sphereState.samplePosition,
+            0,
+            sphereState.maxIndex,
+          );
+          sphereTimeSlider.value = String(
+            Math.round(sphereState.samplePosition),
+          );
+
+          const snapshot = getSnapshotAtPosition(
+            result,
+            sphereState.samplePosition,
+          );
+          const cutDepth =
+            (Number(sphereDepthSlider.value) / 1000) * result.outerRadius;
+          const planeX = clamp(
+            result.outerRadius - cutDepth,
+            0,
+            result.outerRadius,
+          );
+          const hotFraction = computeHotFraction(
+            result,
+            snapshot.profile,
+            params.targetTemp,
+          );
+          const thermalWindow = getThermalWindow(params, snapshot);
+
+          renderVolumeCanvas(params, result, snapshot, planeX);
+          renderSliceCanvas(params, result, snapshot, planeX);
+
+          const timeLabel = formatDuration(snapshot.timeSeconds);
+          const depthLabel = formatDepth(cutDepth);
+          const maxDepthLabel = formatDepth(result.outerRadius);
+
+          sphereTimeValue.textContent = timeLabel;
+          sphereDepthValue.textContent = depthLabel;
+          sphereMetricCore.textContent = formatTemperature(snapshot.core);
+          sphereMetricSurface.textContent = formatTemperature(snapshot.surface);
+          sphereMetricHot.textContent = `${Math.round(hotFraction * 100)}${NBSP}%`;
+          sphereLegendMin.textContent = formatTemperature(thermalWindow.min);
+          sphereLegendMax.textContent = formatTemperature(thermalWindow.max);
+          sphereDepthMinHint.textContent = `0${NBSP}cm`;
+          sphereDepthMaxHint.textContent = maxDepthLabel;
+          sphereNote.textContent = describeSphereState(
+            result,
+            snapshot,
+            hotFraction,
+            planeX,
+          );
+        }
+
+        function render() {
+          const params = readParams();
+          updateDisplayedValues(params);
+          const result = simulate(params);
+          latestParams = params;
+          latestResult = result;
+          renderChart(params, result);
+          renderSphere(params, result);
+        }
+
+        function renderSphereOnly() {
+          if (!latestParams || !latestResult) return;
+          renderSphere(latestParams, latestResult);
+        }
+
+        function scheduleRender() {
+          if (renderRaf) return;
+          renderRaf = requestAnimationFrame(() => {
+            renderRaf = 0;
+            render();
+          });
+        }
+
+        function scheduleSphereRender() {
+          if (sphereRenderRaf) return;
+          sphereRenderRaf = requestAnimationFrame(() => {
+            sphereRenderRaf = 0;
+            renderSphereOnly();
+          });
+        }
+
+        modeRadios.forEach((radio) => {
+          radio.addEventListener("change", () => {
+            if (radio.checked) setMode(radio.value);
+          });
+        });
+
+        window.addEventListener("hashchange", () => {
+          const modeFromHash = getModeFromHash();
+          if (!modeFromHash || modeFromHash === getSelectedMode()) return;
+          setMode(modeFromHash, { updateHash: false });
+        });
+        window.addEventListener("resize", scheduleSphereRender);
+
+        fieldNames.forEach((field) => {
+          inputGroups[field].forEach((input) => {
+            input.addEventListener("input", () => {
+              syncFieldGroup(field, input.value, input);
+              scheduleRender();
+            });
+          });
+        });
+
+        resetButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            fieldNames.forEach((field) => {
+              const value = defaultParams[field];
+              inputGroups[field]?.forEach((input) => {
+                input.value = String(value);
+              });
+            });
+            render();
+          });
+        });
+
+        sphereTimeSlider?.addEventListener("input", () => {
+          sphereState.samplePosition = Number(sphereTimeSlider.value);
+          scheduleSphereRender();
+        });
+
+        sphereDepthSlider?.addEventListener("input", scheduleSphereRender);
+
+        spherePlayButton?.addEventListener("click", () => {
+          setSpherePlaying(!sphereState.playing);
+        });
+
+        const initialModeFromHash = getModeFromHash();
+        setMode(initialModeFromHash || getSelectedMode(), {
+          updateHash: Boolean(initialModeFromHash),
+        });
+        render();
+        ensureChickenScene();
+      })();
+    </script>
+  </body>
+</html>
