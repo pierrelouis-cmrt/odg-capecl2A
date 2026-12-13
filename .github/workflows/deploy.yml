@@ -27,8 +27,8 @@ jobs:
           test -d _site/pages
           test -n "$(find _site/scripts -name '*.js' -print -quit)"
           test -s _site/index.html
-          find _site -type f \( -name .DS_Store -o -name .htaccess \) -delete
-          test -z "$(find _site \( -type l -o -iname '*.php' -o -name '.env*' -o -size +25M \) -print -quit)"
+          find _site -type f -name .DS_Store -delete
+          test -z "$(find _site \( -type l -o -name .htaccess -o -iname '*.php' -o -name '.env*' -o -size +25M \) -print -quit)"
           mkdir -p "$RUNNER_TEMP/publish"
           cp --parents wrangler.jsonc "$RUNNER_TEMP/publish/"
           mv _site "$RUNNER_TEMP/publish/"
